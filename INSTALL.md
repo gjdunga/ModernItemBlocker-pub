@@ -1,6 +1,6 @@
 # Installing ModernItemBlocker
 
-**Version:** 4.2.6
+**Version:** 5.0.4
 **Author:** Gabriel Dungan, DunganSoft Technologies
 **License:** GPL-3.0
 
@@ -17,6 +17,8 @@ This document covers installation, upgrade, configuration, removal and verificat
 | .NET Framework | 4.7.2 (bundled with Oxide) | 4.7.2 |
 | Disk space | < 1 MB plug-in + log space | n/a |
 
+**Optional plugins:** [Duelist or Duels Manager](#duels-integration) can be installed alongside ModernItemBlocker to exempt players in an active duel. Neither is required.
+
 If your server runs Oxide older than v2.0.7022 the plug-in **will not load**: it relies on the post-Naval `CanEquipItem(PlayerInventory, Item, int)`, `CanWearItem(PlayerInventory, Item, int)`, `OnMagazineReload(BaseProjectile, IAmmoContainer, BasePlayer)` and `CanBuild(Planner, Construction, Construction.Target)` hook signatures. Upgrade Oxide first.
 
 ---
@@ -25,36 +27,38 @@ If your server runs Oxide older than v2.0.7022 the plug-in **will not load**: it
 
 1. Stop the Rust server (or be ready to reload at the end).
 2. Copy `oxide/plugins/ModernItemBlocker.cs` from this repository into your server's `oxide/plugins/` directory.
-3. (Optional) Copy any of the language files you want from this repo's `oxide/lang/<code>/ModernItemBlocker.json` into your server's matching `oxide/lang/<code>/` directory. English (`en`), Russian (`ru`), Spanish (`es`) and Latin (`la`) are provided.
+3. (Optional) Copy any of the language files you want from this repo's `oxide/lang/<code>/ModernItemBlocker.json` into your server's matching `oxide/lang/<code>/` directory. Eight locales are provided: `en`, `es`, `ru`, `la`, `zh-CN`, `de`, `fr`, `pt`.
 4. Start the server, or reload the plug-in: `oxide.reload ModernItemBlocker`.
 5. On first load the plug-in writes a default configuration to `oxide/config/ModernItemBlocker.json`. Edit it (see `README.md` for the field reference) and run `/modernblocker reload` to apply changes without a server restart.
 
 ---
 
-## Upgrading from 4.1.x or 4.2.0 to 4.2.1
+## Upgrading from older versions
 
-The 4.2.1 release is **drop-in compatible** with 4.1.x and 4.2.0 configurations and language files. No config migration is required.
-
-If your server console reports the following compile error after pulling the Built Different Rust update (build 2627.285.1, 2026-06-04) on Oxide 2.0.7423, **upgrading to 4.2.1 resolves it**:
-
-```
-ModernItemBlocker - Failed to compile:
-Argument 2: cannot convert from 'Facepunch.StringView[]' to 'string[]'
-```
-
-The error is caused by Facepunch retyping `ConsoleSystem.Arg.Args` from `string[]` to `Facepunch.StringView[]` as part of the StringView console-argument refactor in Built Different. 4.2.1 materialises the StringView array to a plain `string[]` at the boundary so the rest of the plug-in keeps working unchanged. The fix is source-compatible with the older `string[]` typing, so the same plug-in file loads on both pre-Built-Different and Built-Different servers.
+Version 5.0.4 is **drop-in compatible** with existing configurations and language files. No config migration is required.
 
 To upgrade:
 
 1. Replace `oxide/plugins/ModernItemBlocker.cs` with the new file.
 2. Run `oxide.reload ModernItemBlocker` (or restart the server).
-3. Confirm the version printed in the console matches `4.2.6`:
+3. Confirm the version printed in the console matches `5.0.4`:
 
    ```
-   [Modern Item Blocker] Loaded plugin Modern Item Blocker v4.2.6 by gjdunga
+   [Modern Item Blocker] Loaded plugin Modern Item Blocker v5.0.4 by gjdunga
    ```
 
 If you previously edited language files, they remain compatible. New keys, if any, will fall back to the English default until you translate them.
+
+---
+
+## Duels integration
+
+Optional: install one of these alongside ModernItemBlocker to exempt players in an active duel:
+
+- **Duelist** — full duelling system.
+- **Duels Manager** — timer-based duels (`IsInDuel`).
+
+Neither plugin is required; the duel check has no effect when both are absent.
 
 ---
 
@@ -77,7 +81,7 @@ oxide.grant user 76561198012345678 modernitemblocker.bypass
 After a successful load you should see, in `oxide/logs/oxide.log`:
 
 ```
-Loaded plugin Modern Item Blocker v4.2.6 by gjdunga
+Loaded plugin Modern Item Blocker v5.0.4 by gjdunga
 ```
 
 Run `/modernblocker list` in chat to confirm the command pipeline is functional. With the default config (all six lists empty) the output is six `(none)` rows.
@@ -106,7 +110,7 @@ The plug-in does not register any timers, save handlers, or external resources, 
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Loaded plugin` line never appears | Oxide failed to compile the `.cs` file | Check `oxide/logs/oxide.log` for the compile error |
-| `Argument 2: cannot convert from 'Facepunch.StringView[]' to 'string[]'` | Built Different (2026-06-04) retyped `ConsoleSystem.Arg.Args` from `string[]` to `Facepunch.StringView[]` | Upgrade to **v4.2.1** or newer |
+| `Argument 2: cannot convert from 'Facepunch.StringView[]' to 'string[]'` | Built Different (2026-06-04) retyped `ConsoleSystem.Arg.Args`; old releases fail on current Rust | Upgrade to **v5.0.4** or newer |
 | `Generating default configuration` printed every reload | Data config file invalid JSON or missing | Validate the JSON; the plug-in falls back to defaults |
 | `ChatPrefixColor '...' is invalid` warning | Hex colour did not match `^#[0-9A-Fa-f]{6}$` | Use a 6-digit hex with leading `#` (e.g. `#f44253`) |
 | `Rich Text tags were stripped from ChatPrefix` warning | Prefix contained `<...>` markup | Set a plain-text prefix; Rich Text is stripped automatically |

@@ -1,6 +1,6 @@
 # ModernItemBlocker
 
-**Version:** 5.0.3
+**Version:** 5.0.4
 **Author:** Gabriel Dungan, DunganSoft Technologies
 **License:** GPL-3.0
 **Compatibility:** Oxide v2.0.7022+ (Rust Naval Update). Verified through Oxide 2.0.7423 and the Facepunch "Built Different" Rust update (build 2627.285.1, 2026-06-04).
@@ -34,7 +34,7 @@ ModernItemBlocker is a Rust server plug-in for the uMod/Oxide framework that all
 1. Ensure your server is running uMod/Oxide version **v2.0.7022 or newer** (Rust Naval Update). Verified against Oxide 2.0.7423 on the Built Different Rust build (2627.285.1).
 2. Download `oxide/plugins/ModernItemBlocker.cs` from this repository and place it into the `oxide/plugins` directory on your Rust server.
 3. Start the server or reload the plug-in with `oxide.reload ModernItemBlocker`. The plug-in will generate a configuration file at `oxide/config/ModernItemBlocker.json` on first run.
-4. (Optional) Copy the language file you want from `oxide/lang/<code>/ModernItemBlocker.json` into your server's matching `oxide/lang/<code>/` directory. English, Russian, Spanish and Latin are shipped in this repository.
+4. (Optional) Copy the language file you want from `oxide/lang/<code>/ModernItemBlocker.json` into your server's matching `oxide/lang/<code>/` directory. Eight locales are shipped: `en`, `es`, `ru`, `la`, `zh-CN`, `de`, `fr`, `pt`.
 
 For a more detailed walkthrough see [INSTALL.md](INSTALL.md).
 
